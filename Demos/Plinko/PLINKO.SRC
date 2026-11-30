@@ -56,7 +56,7 @@ bool saveLevel(text f,nat src,nat size) {
 	return _fError==0;
 }
 
-// ---- M8LIB: pad - padRead/padDown/padHit/padUp: the pad with edges (A 1, B 2, Start 4, Select 8, Up 16, Down 32, Left 64, Right 128)
+// ---- M8LIB: pad - padRead/padDown/padHit/padUp: the pad with edges (A 1, B 2, Select 4, Start 8, Up 16, Down 32, Left 64, Right 128)
 byte padNow=0;
 byte padOld=0;
 
@@ -538,14 +538,14 @@ while(_keyDwn!=12) {             // until ESC
 		rainT=0;
 		dropBall(rnd(72,776),1);
 	}
-	if(padHit(0b00001000)) {
+	if(padHit(0b00000100)) {          // Tab (Select): the next world
 		world=(world+1)%4;
 		setWorld();
 		showHud();
 		arpI=0;
 		arpT=0;
 	}
-	if(padHit(0b00000100)) clearAll();
+	if(padHit(0b00001000)) clearAll(); // Enter (Start)
 	if(arpI<5) {                 // the five notes of the new scale, one after the other
 		if(arpT<=0) {
 			play(5,60+scale[world*5+arpI],90,12);

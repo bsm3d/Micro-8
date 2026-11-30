@@ -461,7 +461,7 @@ void songTick() {
 	if(!sngPlaying) songStop();
 }
 
-// ---- M8LIB: pad - padRead/padDown/padHit/padUp: the pad with edges (A 1, B 2, Start 4, Select 8, Up 16, Down 32, Left 64, Right 128)
+// ---- M8LIB: pad - padRead/padDown/padHit/padUp: the pad with edges (A 1, B 2, Select 4, Start 8, Up 16, Down 32, Left 64, Right 128)
 byte padNow=0;
 byte padOld=0;
 

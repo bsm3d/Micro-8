@@ -382,7 +382,7 @@ while(_keyDwn!=12) {                             // until ESC
 		moveGhosts();
 		if(state==1) pickItems();
 		if(state==1) hunger();
-	} else if((_padLft&0b00000100)!=0) {         // Start (Enter)
+	} else if((_padLft&0b00001100)!=0) {         // Start (Enter)
 		startGame();
 	}
 	glint();
