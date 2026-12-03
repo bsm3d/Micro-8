@@ -68,7 +68,9 @@ bool fctnOnce=false;
 bool shiftOnce=false;
 bool ctrlOnce=false;
 int repKey=0;
-nat repNext=0;
+// key repeat: milliseconds still to wait, and _mSec when it was last read
+nat repLeft=0;
+nat repSeen=0;
 text pname={8};
 text insName={31};
 text msg={80};
@@ -661,8 +663,9 @@ int blocksUsed()
 
 // blocksUsed() looks at every step of every block (8192 peeks): too heavy to redo at every redraw.
 // A cache updated every 3 seconds from the main loop is plenty for an informative figure.
+// The 3 seconds are read on _time: _mSec restarts after 4 s. Nothing is counted while playing.
 int blkCache=0;
-nat blkNext=3000;
+nat blkNext=0;
 
 // under the grid: the page of a long pattern (if more than one block), and the budget of blocks used
 void drawPageInfo()
@@ -687,8 +690,8 @@ void drawPageInfo()
 
 void updateBlocksUsed()
 {
-	if(_mSec<blkNext) return;
-	blkNext=_mSec+3000;
+	if(playing||_time<blkNext) return;
+	blkNext=_time+3;
 	blkCache=blocksUsed();
 	if(scr==0) drawPageInfo();
 }
@@ -1940,7 +1943,8 @@ void onKey(int k)
 	if(k==57||k==59||k==77||k==80)
 	{
 		repKey=k;
-		repNext=_mSec+400;
+		repLeft=400;
+		repSeen=_mSec;
 	}
 	if(fctnOnce) mFctn=false;
 	if(shiftOnce) mShift=false;
@@ -1968,7 +1972,8 @@ void handleKeys()
 	if(k!=0) onKey(k);
 }
 
-// arrow held down (keyboard): repeat after 0.4 s, every 70 ms
+// arrow held down (keyboard): repeat after 0.4 s, every 70 ms. The wait is counted down from one loop turn to the
+// next: _mSec restarts after 4 s and at every step of the playback, so no moment to come can be written down.
 void keyRepeat()
 {
 	if(repKey==0) return;
@@ -1977,9 +1982,16 @@ void keyRepeat()
 		repKey=0;
 		return;
 	}
-	if(repNext>_mSec+1000) repNext=_mSec;
-	if(_mSec<repNext) return;
-	repNext=_mSec+70;
+	nat now=_mSec;
+	nat gone=now;
+	if(now>=repSeen) gone=now-repSeen;
+	repSeen=now;
+	if(gone<repLeft)
+	{
+		repLeft=repLeft-gone;
+		return;
+	}
+	repLeft=70;
 	doKey(repKey);
 }
 
@@ -1991,6 +2003,8 @@ calcStep();
 initSound();
 setMsg("READY");
 drawScreen();
+// the first count waits too: it is long, and the first keys should not
+blkNext=_time+3;
 while(!quit)
 {
 	handleKeys();

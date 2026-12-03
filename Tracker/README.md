@@ -8,7 +8,8 @@ which is no longer maintained.
 | File | Role |
 |---|---|
 | `TRACKER.SRC` | **0.1, prototype**: 8 tracks, patterns of 16 to 256 steps, one pattern plays in a loop (no song), screens PATTERN, SETUP, FILE, HELP, ABOUT |
-| `TRACKER2.SRC` | **0.2, the complete tracker**: song (SONG), mute/solo, MIDI input, oscilloscopes, 5 screens (PATTERN, SONG, SETUP, FILE, HELP), a grid that scrolls during playback, the author's name and the site www.bsm3d.com at the bottom of the screen. The 10 default instruments are loaded from `/tools/sounded/sounds`. Compiled on the machine: 84 % of the code area |
+| `TRACKER.BIN` | `TRACKER.SRC` precompiled for **Micro-8 OS 0.9.0** (on another OS version, recompile the source) |
+| `TRACKER2.SRC` | **0.2, the complete tracker**: song (SONG), mute/solo, MIDI input, oscilloscopes, 5 screens (PATTERN, SONG, SETUP, FILE, HELP), a grid that scrolls during playback, the author's name and the site www.bsm3d.com at the bottom of the screen. The 10 default instruments are loaded from `/tools/sounded/sounds`. With the OS 0.9 compiler: 70 % of the code area |
 | `PLAYER.SRC` | the player alone, without editing: to copy into a game or a demo to replay a project |
 
 The programs read and write the **same files**: a project made with one opens in the others, and in Micro-8 Studio.
@@ -53,10 +54,16 @@ The tracker's own demo, **SID RUSH**, is in the [`SidRush/`](../SidRush) folder.
   locals in a loop nested in a `while`. **Fixed in OS 0.9** (official changelog: "break/continue in loops with local variables
   corrupted the stack"): Studio's check is removed; the `done` workaround stays in TRACKER2 (it still works, no reason to rewrite
   it).
-- **Code size** (estimated from the source, model fitted on the 73 `.BIN` of the SD card, within 5 %): TRACKER.SRC about
-  15 KB, PLAYER.SRC about 3 KB. Measured on the machine (2026-10-05): TRACKER2.SRC takes 84 % of the 32 KB code area, TRACKER
-  60 %. If `compile` refuses TRACKER2.SRC for lack of room: `data 0xC000` before compiling gives 36 KB of code (the tracker only
-  uses about 2.8 KB of data). This setting stays in EEPROM; `data 0xB000` restores the default split.
+- **OS 0.9.** OS 0.9 refuses a `.BIN` compiled with OS 0.8 (`Incompatible binary, please recompile!`). I recompiled
+  `TRACKER.BIN` with the OS 0.9 firmware compiler, run on my PC, and checked it there; it has not been run on the
+  machine yet.
+- **`_mSec` goes back to 0 after about 4.4 s**, and at each `clkSet()`, which playback calls at every step. A moment to
+  come written down from `_mSec` may never arrive: the arrow repeat of both trackers now counts its wait down from one
+  loop turn to the next, and the BLOCKS USED figure of TRACKER.SRC is timed with `_time` (counted when stopped).
+- **Code size** (OS 0.9 compiler, default split `data 0xB000`, 32 KB of code): TRACKER.SRC 50 % (16.3 KB),
+  TRACKER2.SRC 70 % (22.4 KB), PLAYER.SRC 14 % (4.7 KB). With OS 0.8, measured on the machine on 2026-10-05, TRACKER2.SRC
+  took 84 % and TRACKER 60 %. `data 0xC000` before compiling gives 36 KB of code if a modified version needs it (the
+  tracker only uses about 2.8 KB of data). This setting stays in EEPROM; `data 0xB000` restores the default split.
 - **Manual limits** (6.4.5), all far from the maximum: symbol table about 3.7 KB of 11, 16 call levels of 64, at most 20 stack
   values per function of 256.
 - Checks on the PC: Micro-8 Studio's analyzer (in the editor, or `python micro8_studio/lofic.py FILE.SRC`) applies the
@@ -92,11 +99,12 @@ Sizes: SID RUSH (17 patterns, 34 positions, 2 instruments) is **782 bytes** writ
 ## First launch
 
 1. Copy `TRACKER2.SRC` (or `TRACKER.SRC`) and `PLAYER.SRC` to the SD card, for example into `/TOOLS/TRACKER`.
+   `TRACKER.BIN` needs no compilation: copy it and start it with `run tracker.bin`.
 2. On the machine: `cd /tools/tracker`, then `compile tracker2.src` and `run tracker2.bin`. The tracker loads its 10 default
    instruments from `/tools/sounded/sounds` (the machine's FM bank is empty after `ymInit`).
 3. **Notes.** The real programs of the SD card (`EXAMPLES/AUDIO/SIMPLSND`, `DEMOS/ORGAN`) play A 440 Hz with **note 69** on an
    **octave-5 voice**, like a MIDI number; the tracker starts from there.
-4. TRACKER2 takes 84 % of the code area (32 KB, default setting `data 0xB000`), TRACKER 60 %.
+4. TRACKER2 takes 70 % of the code area (32 KB, default setting `data 0xB000`), TRACKER 50 %.
 5. **FM instruments**: on SETUP, `L` loads an `.INS` into the track's slot (for example `/demos/organ/sounds/pad01.ins`), `S`
    saves the edited instrument into an `.INS`. They are also kept with the project (`NAME.M8S`).
 6. To replay a project without the tracker: `compile player.src`, `run player.bin` in the folder of the `.M8S` files, then
@@ -224,8 +232,8 @@ without editing code: to copy into a game or a demo.
 ## To check at first launch
 
 1. **Compilation** of TRACKER2: modified on 2026-11-09 (`FCTN+1..8` mute and `FCTN+SHIFT+1..8` solo restored inline, without an
-   extra function; TRACKER2 is at 253 functions+parameters of 254). Measured at 84 % of the code area on 2026-10-05, before
-   this change: recompile.
+   extra function; TRACKER2 is at 253 functions+parameters of 254). It compiles with the OS 0.9 compiler run on my PC (70 %
+   of the code area): to confirm on the machine.
 2. **`_fError` after `ymLoad`/`ymSave`/`import`**: assumed updated like the other file functions.
 3. **`ymInit`**: the project's instruments are loaded after `ymInit`, in case it resets the bank to zero.
 4. **Key codes** (appendix B.2): does `FCTN`+digit really give the digit's code (mute and solo of TRACKER2, only checked in the
@@ -237,6 +245,6 @@ without editing code: to copy into a game or a demo.
 
 ## Possible next steps
 
-- Effects per cell (arpeggio, glissando, cut): this needs one more file and a finer playback engine; TRACKER2 only has 16 % of
+- Effects per cell (arpeggio, glissando, cut): this needs one more file and a finer playback engine; TRACKER2 has 30 % of
   the code area left as margin (more with `data 0xC000`). Micro-8 Studio already has them ("Studio FX"), in Studio only.
 - Visualising the sound with the ADC (`adcSampleL`): the emulator does not simulate the ADC, to try on the machine.

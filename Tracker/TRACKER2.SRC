@@ -80,7 +80,9 @@ int fctnUps=0;
 int shiftUps=0;
 int ctrlUps=0;
 int repKey=0;
-nat repNext=0;
+// key repeat: milliseconds still to wait, and _mSec when it was last read
+nat repLeft=0;
+nat repSeen=0;
 bool fctnOnce=false;
 bool shiftOnce=false;
 bool ctrlOnce=false;
@@ -2401,7 +2403,8 @@ while(!quit) {
 						doKey(onKey_k);
 						if(onKey_k==57||onKey_k==59||onKey_k==77||onKey_k==80) {
 							repKey=onKey_k;
-							repNext=_mSec+400;
+							repLeft=400;
+							repSeen=_mSec;
 						}
 						if(fctnOnce) mFctn=false;
 						if(shiftOnce) mShift=false;
@@ -2471,12 +2474,17 @@ while(!quit) {
 				done=true;
 			}
 			if(!done) {
-				if(repNext>_mSec+1000) repNext=_mSec;
-				if(_mSec<repNext) {
+				// counted down turn after turn: _mSec restarts after 4 s and at every step of the playback
+				nat now=_mSec;
+				nat gone=now;
+				if(now>=repSeen) gone=now-repSeen;
+				repSeen=now;
+				if(gone<repLeft) {
+					repLeft=repLeft-gone;
 					done=true;
 				}
 				if(!done) {
-					repNext=_mSec+70;
+					repLeft=70;
 					doKey(repKey);
 				}
 			}

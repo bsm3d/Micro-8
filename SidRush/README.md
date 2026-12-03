@@ -9,9 +9,10 @@ bar, a rainbow title, parallax stars and the credits "Code, Design, Music". `Esc
 | File | What it is |
 |---|---|
 | `SIDRUSH.SRC` | the program (Lofi), with its music and graphics data |
-| `SIDRUSH.BIN` | the same, precompiled for **Micro-8 OS 0.8.0** (on another OS version, recompile the source) |
+| `SIDRUSH.BIN` | the same, precompiled for **Micro-8 OS 0.9.0** (on another OS version, recompile the source) |
 
-**On the machine**: copy `SIDRUSH.SRC` to the SD card, then `compile sidrush.src` and `run sidrush.bin`.
+**On the machine**: copy `SIDRUSH.BIN` to the SD card and `run sidrush.bin`, or copy `SIDRUSH.SRC` and
+`compile sidrush.src` first.
 
 ## How it works on the real hardware
 
