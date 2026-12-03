@@ -270,7 +270,7 @@ Presque tout ce que fait le matériel s'atteint par quelques appels et quelques 
 | attendre l'image suivante | `vSync()` |
 | jouer du son | `ymVoice` et `ymNoteOn` (six voix FM), `synVoice` et `synNoteOn` (le synthé numérique) |
 | lire un fichier | `import(file, address, size)` et la famille `fOpen` |
-| mesurer le temps | `_time` (secondes), `clkSet()` et `_mSec` (millisecondes) |
+| mesurer le temps | `_time` (secondes), `clkSet()` et `_mSec` (millisecondes, revient à 0 après environ 4,4 s) |
 
 Le panneau **API** liste chaque fonction avec sa signature, et `F1` ouvre le manuel de la machine. Pendant la frappe, la complétion (`Ctrl+Space`) et les indices de paramètres affichent les signatures.
 

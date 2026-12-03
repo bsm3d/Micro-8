@@ -270,7 +270,7 @@ Most of what the hardware does is reached through a few calls and a few addresse
 | to wait for the next frame | `vSync()` |
 | to play sound | `ymVoice` and `ymNoteOn` (six FM voices), `synVoice` and `synNoteOn` (the digital synth) |
 | to read a file | `import(file, address, size)` and the `fOpen` family |
-| to keep time | `_time` (seconds), `clkSet()` and `_mSec` (milliseconds) |
+| to keep time | `_time` (seconds), `clkSet()` and `_mSec` (milliseconds, back to 0 after about 4.4 s) |
 
 The **API** panel lists every function with its signature, and `F1` opens the manual of the machine. While you type, completion (`Ctrl+Space`) and parameter hints show the signatures.
 
