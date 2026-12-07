@@ -32,26 +32,26 @@ This repository distributes the **compiled** application.
 
 ## Download
 
-Binaries are distributed as [GitHub Releases](https://github.com/bsm3d/Micro-8/releases/tag/v1.3.4) of this
+Binaries are distributed as [GitHub Releases](https://github.com/bsm3d/Micro-8/releases/tag/v1.3.5) of this
 repository (this folder only holds documentation).
 
-**Micro-8 Studio 1.3.4 targets the Micro-8 console's OS 0.9.** If your console still runs OS 0.8, use
+**Micro-8 Studio 1.3.5 targets the Micro-8 console's OS 0.9.** If your console still runs OS 0.8, use
 [release v1.0.0](https://github.com/bsm3d/Micro-8/releases/tag/v1.0.0) instead; the two are not interchangeable
 (the Lofi compiler and emulator follow each OS version's own rules, and a program compiled for one OS version is
 not guaranteed to run on the other's hardware).
 
 | File | Use |
 |---|---|
-| [`Micro8Studio-1.3.4-Setup.exe`](https://github.com/bsm3d/Micro-8/releases/download/v1.3.4/Micro8Studio-1.3.4-Setup.exe) | Windows 64-bit installer (recommended). No admin rights required. |
-| [`Micro8Studio-1.3.4-win64-portable.zip`](https://github.com/bsm3d/Micro-8/releases/download/v1.3.4/Micro8Studio-1.3.4-win64-portable.zip) | Portable version: unzip and run, no installation. |
+| [`Micro8Studio-1.3.5-Setup.exe`](https://github.com/bsm3d/Micro-8/releases/download/v1.3.5/Micro8Studio-1.3.5-Setup.exe) | Windows 64-bit installer (recommended). No admin rights required. |
+| [`Micro8Studio-1.3.5-win64-portable.zip`](https://github.com/bsm3d/Micro-8/releases/download/v1.3.5/Micro8Studio-1.3.5-win64-portable.zip) | Portable version: unzip and run, no installation. |
 
 No Python installation or other dependency is needed: everything is included.
 
 ### SHA-256 checksums
 
 ```
-37e3eeb678191425c2fbaf92279137f7edb3cfc93a005e45ae4381abb0334d96  Micro8Studio-1.3.4-win64-portable.zip
-a94e4f3e75923a53c6f6800cc9f6a312e06d9984f3045408e233bfc135a1bc55  Micro8Studio-1.3.4-Setup.exe
+df9c29548c448ab5ab75a419ff88407c55e83ebe75f1975070722999ed50a5a5  Micro8Studio-1.3.5-win64-portable.zip
+992acffccdace32ecf15f1fcc114821fafdc1201fd6beddf96d38a0ecb079668  Micro8Studio-1.3.5-Setup.exe
 ```
 
 ## Documentation
