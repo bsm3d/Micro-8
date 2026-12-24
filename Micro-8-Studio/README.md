@@ -7,6 +7,8 @@ analyzer for the Lofi language, debugger (breakpoints, step), hardware-accurate 
 digital synth, tiles, sprites, raster, mouse, gamepad, MIDI), and dedicated tools (music tracker, sprite / tile /
 screen / sound / image editors).
 
+Studio is written in C++: it starts fast and stays fluid, and there is nothing to install beside it.
+
 Studio is dedicated to the Micro-8, and it can also serve as a development toolbox for other consoles and other
 projects (music, image converter, sprites, tile maps, icons), so that one program replaces several tools:
 
@@ -19,39 +21,42 @@ projects (music, image converter, sprites, tile maps, icons), so that one progra
 - the **image converter** and the **Paint** tool write PNG, GIF, TGA, PCX, IFF, C64 Koala, ZX Spectrum, tiles for the NES,
   Game Boy, SNES, Mega Drive and Master System, and ICO icons in the official sizes; Paint has layers;
 - sprite sheets and maps from Aseprite, Unity, Godot and Tiled can be imported;
-- the **code editor** also opens Python, C, C++, assembly, JSON and text files, with their own colours;
-- the **Assets panel** lists every file a program or a project uses and opens each one in its editor.
+- the **code editor** also opens Python, C, C++, assembly, JSON and text files, with their own colors;
+- the **Asset browser** lists every file a program or a project uses, previews it (sprites, tiles, maps, pictures,
+  palettes, songs you can play, text) and opens it in its editor on a double-click.
 
 Studio embeds an **AI help system**: the AI Assistant answers from the Micro-8 manual and can work in Studio (writing always waits for
 your OK). **No telemetry:** Studio sends nothing about you or your work, and everything stays on your computer, unless you choose a
-remote AI service yourself, Mistral (under the GDPR) or Claude. Then each question sends the question, the manual sections found for
+remote AI service yourself (Claude). Then each question sends the question, the manual sections found for
 it, the recent conversation and the code of the open file, and, with the Studio and Web boxes ticked (the default), what the assistant
-reads in Studio and the provider's web search. With a local model (llama.cpp) nothing leaves your computer.
+reads in Studio and the provider's web search. With a local model (llama.cpp, found and started by Studio with your first question) nothing leaves your computer.
 
 This repository distributes the **compiled** application.
 
 ## Download
 
-Binaries are distributed as [GitHub Releases](https://github.com/bsm3d/Micro-8/releases/tag/v1.3.5) of this
+Binaries are distributed as [GitHub Releases](https://github.com/bsm3d/Micro-8/releases/tag/v1.4.0) of this
 repository (this folder only holds documentation).
 
-**Micro-8 Studio 1.3.5 targets the Micro-8 console's OS 0.9.** If your console still runs OS 0.8, use
-[release v1.0.0](https://github.com/bsm3d/Micro-8/releases/tag/v1.0.0) instead; the two are not interchangeable
-(the Lofi compiler and emulator follow each OS version's own rules, and a program compiled for one OS version is
-not guaranteed to run on the other's hardware).
+**Micro-8 Studio 1.4.0 targets the Micro-8 console's OS 0.9.** If your console still runs OS 0.8, update it first:
+the Lofi compiler and emulator follow each OS version's own rules, and a program compiled for one OS version is not
+guaranteed to run on the other's hardware.
+
+**System requirements.** Windows 10 or Windows 11, 64-bit. A 64-bit processor with AVX2 and FMA3 (Intel Core 4th
+generation or newer, AMD Ryzen). On an older processor, Studio opens a window that says what it needs, then closes.
 
 | File | Use |
 |---|---|
-| [`Micro8Studio-1.3.5-Setup.exe`](https://github.com/bsm3d/Micro-8/releases/download/v1.3.5/Micro8Studio-1.3.5-Setup.exe) | Windows 64-bit installer (recommended). No admin rights required. |
-| [`Micro8Studio-1.3.5-win64-portable.zip`](https://github.com/bsm3d/Micro-8/releases/download/v1.3.5/Micro8Studio-1.3.5-win64-portable.zip) | Portable version: unzip and run, no installation. |
+| [`Micro8Studio-1.4.0-Setup.exe`](https://github.com/bsm3d/Micro-8/releases/download/v1.4.0/Micro8Studio-1.4.0-Setup.exe) | Windows 64-bit installer (recommended). No admin rights required. |
+| [`Micro8Studio-1.4.0-win64-portable.zip`](https://github.com/bsm3d/Micro-8/releases/download/v1.4.0/Micro8Studio-1.4.0-win64-portable.zip) | Portable version: unzip and run, no installation. |
 
-No Python installation or other dependency is needed: everything is included.
+No other dependency is needed: everything is included.
 
 ### SHA-256 checksums
 
 ```
-df9c29548c448ab5ab75a419ff88407c55e83ebe75f1975070722999ed50a5a5  Micro8Studio-1.3.5-win64-portable.zip
-992acffccdace32ecf15f1fcc114821fafdc1201fd6beddf96d38a0ecb079668  Micro8Studio-1.3.5-Setup.exe
+074afa05d8812f9dd9e14aa9cecc8ef4ae7afa4b46f095d2bc96145e32828210  Micro8Studio-1.4.0-win64-portable.zip
+963b9988980314fe693f7eb66b7cf359eecf05e6e87e5fc7f83d1b9dcfc89660  Micro8Studio-1.4.0-Setup.exe
 ```
 
 ## Documentation

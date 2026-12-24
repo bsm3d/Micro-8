@@ -14,14 +14,14 @@ The Micro-8 and Lofi were created by Franck Sauer. The hardware, the commands an
 
 Studio includes an AI Assistant. It answers questions from the Micro-8 manual, and it can also work in Studio: read the code, write, compose, draw and run the program.
 
-Studio has no telemetry, no account and no update check. It sends nothing about you or your work, with one exception: an online AI service, if you choose one in the assistant. The two services offered are Mistral (a European company, subject to the GDPR) and Anthropic. With either of them, each question sends:
+Studio has no telemetry, no account and no update check. It sends nothing about you or your work, with one exception: an online AI service, if you choose one in the assistant. The one online service offered is Anthropic. With it, each question sends:
 
 - the question,
 - the sections of the manual found for it,
 - the last messages of the conversation (20 at most),
 - the code of the file open in the editor.
 
-When the *Studio* box is ticked, which is the default, the assistant also sends what it reads in Studio: the code, the tracker project, the sprites, the tile map, and the list of open tabs with their folders. When the *Web* box is ticked, also the default, the service may search the web, and Mistral then keeps the conversation on its side.
+When the *Studio* box is ticked, which is the default, the assistant also sends what it reads in Studio: the code, the tracker project, the sprites, the tile map, and the list of open tabs with their folders. When the *Web* box is ticked, also the default, the service may search the web.
 
 The assistant asks before it writes anything in Studio, and you answer Allow or Deny in the chat. It does not ask before reading. Unticking *Studio* and *Web* limits what is sent to the four items listed above. With a model on your own computer (llama.cpp), nothing leaves the computer.
 
@@ -85,15 +85,19 @@ Studio brings five things together in one window:
 | Pictures | PNG, GIF, ICO, Amiga IFF, and C64, ZX Spectrum, NES, SNES and Mega Drive files | §8, §9.3 |
 | Imports | sprite sheets and maps from Aseprite, Unity, Godot and Tiled | §9.1, §9.2 |
 
-The code editor also colours Python, C, C++, assembly and JSON files (§6).
+The code editor also colors Python, C, C++, assembly and JSON files (§6).
 
-To install the portable version, unzip it anywhere, on a drive or a USB stick, and run `Micro8Studio.exe`. The installer copies the same files to Program Files or to a folder you choose. The folder contains `runtime\` and `Examples\`, which holds the Micro-8 user manual and `OS\`, the default SD card. Studio stores its settings in `data\`, next to the `.exe`, and writes nothing to the registry, so the folder can be copied to another PC as it is. The emulator core is compiled for three kinds of processor: x86-64, AVX2 and AVX-512. Studio picks one at startup and shows it in Help > About.
+To install the portable version, unzip it anywhere, on a drive or a USB stick, and run `Micro8Studio.exe`. The installer copies the same files to Program Files or to a folder you choose. The folder contains `Examples\`, which holds the Micro-8 user manual and `OS\`, the default SD card. The portable version stores its settings in `data\`, next to the `.exe`, so the folder can be copied to another PC as it is. The installed version stores its settings in `%APPDATA%\BSM\Micro8Studio` and your card in the Datas folder, so an update of the program never writes over your programs. Studio writes nothing to the registry.
 
-The Micro-8 keeps its files on an SD card. In Studio a folder stands for the card. It is called the root, and by default it is `Examples\OS`, next to the application. Every file a program opens (`import`, `export`, `fOpen`...) is looked for in that folder, as it would be on the card. To use another folder, for example a copy of your own card, click `Root...` in the Files panel. File names follow the FAT rules of the card: 8 characters and an extension of 3 letters, as in `HUNT.SRC` or `LEVEL1.LVL`.
+**System requirements.** Windows 10 or Windows 11, 64-bit. A 64-bit processor with AVX2 and FMA3 (Intel Core 4th generation or newer, AMD Ryzen). On an older processor, Studio opens a window that says what it needs, then closes.
+
+The Micro-8 keeps its files on an SD card. In Studio a folder stands for the card. It is called the root. In the portable version it is `Examples\OS`, next to the application. In the installed version it is `Micro8Studio\OS` in the Datas folder, filled with the examples at the first start. Every file a program opens (`import`, `export`, `fOpen`...) is looked for in that folder, as it would be on the card. To use another folder, for example a copy of your own card, click `Root...` in the Files panel. File names follow the FAT rules of the card: 8 characters and an extension of 3 letters, as in `HUNT.SRC` or `LEVEL1.LVL`.
 
 Studio targets Micro-8 OS 0.9. The version is shown in the status bar and in About. The checker, the emulator and the size estimate follow the rules of that firmware, which were found by compiling programs on the console.
 
 The theme is set in View > Dark / Light Theme or in Preferences. The language of the interface, English or French, is set in Preferences and changes after a restart. At startup Studio shows a splash screen with its loading steps. Start it with `--no-splash` to skip that screen.
+
+**The Datas folder.** It holds what you make, for all my applications. It is the folder named by the `BSM_DATAS` variable, else the one written in `%APPDATA%\BSM\datas.json` (`{"root": "E:\\Datas"}`), else `D:\Datas`. When its disk is not there, Studio works in `%APPDATA%\BSM\Datas` and, if your card was on that disk, says so once in the Output panel. A PC without a `D:` disk needs nothing: the card stays in `%APPDATA%\BSM\Datas`. When the disk is back, the next start copies your files to it. It writes over nothing: a file that differs from the one on the card goes to a `Saved without the disk` folder, next to the card. A new version adds its new examples to the card and leaves the files already there as they are. The uninstaller never deletes the Datas folder.
 
 ## 2. A tour of the window
 
@@ -111,16 +115,16 @@ The window has seven areas:
 
 `View > Focus Mode` (`Ctrl+Shift+M`) hides every panel when you need the room. A panel can be dragged out of the window, or onto another monitor, and put back.
 
-The AI Assistant works with three providers: Anthropic, Mistral, or a model on your own computer through **llama.cpp**. Anthropic and Mistral need an API key, which Studio keeps in its settings.
+The AI Assistant works with two providers: Anthropic, or a model on your own computer through **llama.cpp**. Anthropic needs an API key, which Studio keeps in its settings.
 
-To use llama.cpp, choose *llama.cpp (local)* and press **Server...**. Studio starts and stops `llama-server` for you:
+To use llama.cpp, choose *llama.cpp (local)* and ask. Studio looks for `llama-server` and for a model on your computer and starts the server with your first question; a gauge shows how far it is, and the question goes when the server is ready. **Server...** shows what was found and lets you change it:
 
-1. Give the program, `llama-server`. Studio finds it on the PATH, or you choose it with *Browse*.
-2. Give a model file (`.gguf`).
+1. The program, `llama-server`: the one you choose with *Browse*, else the one on the PATH, else one installed in a `llama...` folder of your disks.
+2. A model file (`.gguf`): the one you choose, else one found in `Llama/models` of your data folder or in the folder of LM Studio, a model made for code first.
 3. Set the options you want: the context (`-c`), the slots (`-np`), the GPU layers (`-ngl`), flash attention, tools (`--jinja`), thinking off, and any other arguments. The command line that will run is shown under the settings.
-4. Press *Start*. The output of the server appears in the window.
+4. *Start* starts it at once. The output of the server appears in the window.
 
-The server stops when you press *Stop* or quit Studio. If you tick *Start the server when I ask the assistant a question*, the assistant starts it by itself. Studio only starts a server on this computer, at `http://127.0.0.1:8080` by default. A server you started by hand at that address is used, and Studio never stops it. A context of 16384 is a good start: the larger it is, the more of the manual goes with each question. With llama.cpp nothing leaves the computer, and there is no web search.
+The server stops when you press *Stop* or quit Studio. Untick *Start the server when I ask the assistant a question* to start it only by hand. Graphics cards listed as forbidden in `%APPDATA%\BSM\gpu.json` are hidden from the server. Studio only starts a server on this computer, at `http://127.0.0.1:8080` by default. A server you started by hand at that address is used, and Studio never stops it. A context of 16384 is a good start: the larger it is, the more of the manual goes with each question. With llama.cpp nothing leaves the computer, and there is no web search.
 
 ![The llama.cpp server window: the program, the model, the context, the GPU layers, the command that will run, and the server's output](img/10_llama_server.png)
 
@@ -150,7 +154,7 @@ The next program moves something on the screen. Sprites are small images that th
 // a sprite you move
 nat gfxModes=0x2F00;
 poke(gfxModes,peek(gfxModes)|0b00000100);       // sprites on
-memSet(0x3000+256,252,0x22,0x20);               // image number 1 of the sprite set: all pixels colour 2 (white)
+memSet(0x3000+256,252,0x22,0x20);               // image number 1 of the sprite set: all pixels color 2 (white)
 sprPal(0,0);                                    // sprite 0 uses palette A
 sprRef(0,1);                                    // and shows image 1
 int x=400;
@@ -261,7 +265,7 @@ Most of what the hardware does is reached through a few calls and a few addresse
 
 | You want | Use |
 |---|---|
-| to write text | `print(...)`, `curPos(x,y)`; the text screen is 80 x 40 characters at `0x1200` (glyphs) and `0x1E80` (colours) |
+| to write text | `print(...)`, `curPos(x,y)`; the text screen is 80 x 40 characters at `0x1200` (glyphs) and `0x1E80` (colors) |
 | to read the pad, keys, mouse | `_padLft`, `_padRght`, `_keyDwn`, `_mouseX`, `_mouseY`, `_mouse` |
 | to draw sprites | `sprRef`, `sprPos`, `sprFlip`, `sprPal`, `sprPrio`, then `sprUpdt` |
 | to test a collision | `isSprSpr`, `isSprBox`, `isSprPoint`, `isSprTile`, `sprOther` |
@@ -277,7 +281,7 @@ The **API** panel lists every function with its signature, and `F1` opens the ma
 Two facts are useful before the tutorial:
 
 - A hidden sprite sits at (0,0), and all the sprites at (0,0) overlap. A collision test between two hidden sprites is therefore true. The tutorial game runs into this bug and handles it.
-- `print` repaints the colours of the cells it writes, black on transparent by default. To get white text, set the colour buffer after printing, as the tutorial does.
+- `print` repaints the colors of the cells it writes, black on transparent by default. To get white text, set the color buffer after printing, as the tutorial does.
 
 ## 5. Tutorial: DUNGEON HUNT
 
@@ -347,7 +351,7 @@ From now on, `Ctrl+S` saves the current file, and `File > Project > Save Project
 
 ### 5.2. Step 2: the sprites
 
-A hardware sprite is an image of 24 x 21 pixels with 4 bits per pixel, which gives 16 colours, the first one transparent. The machine shows up to 32 sprites at once. Choose `File > New Asset > New Sprite set` to open the sprite editor:
+A hardware sprite is an image of 24 x 21 pixels with 4 bits per pixel, which gives 16 colors, the first one transparent. The machine shows up to 32 sprites at once. Choose `File > New Asset > New Sprite set` to open the sprite editor:
 
 ![The sprite editor: the warrior, the list of sprites, the palette and the collision box](img/t_sprites.png)
 
@@ -368,9 +372,9 @@ Draw these 11 images in this order, and give each one the box shown. The program
 
 ![The generator's two frames, and its box](img/t_sprites_generator.png)
 
-Two habits keep the rest of the chapter simple. First, draw every image centred in its 24 x 21 canvas, and centre its box too. Each box above has `x1 + x2 = 23` and `y1 + y2 = 21`, so one formula places any sprite on a map cell. Second, give the warrior and the ghost the same box. The wall tests then work for both.
+Two habits keep the rest of the chapter simple. First, draw every image centered in its 24 x 21 canvas, and center its box too. Each box above has `x1 + x2 = 23` and `y1 + y2 = 21`, so one formula places any sprite on a map cell. Second, give the warrior and the ghost the same box. The wall tests then work for both.
 
-The palette is the default palette of the machine (index 1 black, 2 white, 9 bright green, B yellow, C orange, D red, E dark red, F dark grey...), which every program starts with. The finished project keeps it. The program loads `HUNT.PLA` and `HUNT.PAL` anyway. That way, changing a colour in an editor is enough to change it in the game.
+The palette is the default palette of the machine (index 1 black, 2 white, 9 bright green, B yellow, C orange, D red, E dark red, F dark gray...), which every program starts with. The finished project keeps it. The program loads `HUNT.PLA` and `HUNT.PAL` anyway. That way, changing a color in an editor is enough to change it in the game.
 
 ### 5.3. Step 3: the dungeon, with its layers
 
@@ -380,7 +384,7 @@ Choose `File > New Asset > New Tile map` to open the tile and map editor. A tile
 
 Start with the tiles. Use **+** to make four tiles and draw them:
 
-- `0` is the stone floor, dark grey with dark joints and specks.
+- `0` is the stone floor, dark gray with dark joints and specks.
 - `1` is the wall, dark red bricks with black mortar and a lighter edge.
 - `2` is the floor with a crack.
 - `3` is a pillar, a blue block.
@@ -420,7 +424,7 @@ A map can carry 8 layers. A layer is an on/off mark on each cell, and the eight 
 
 1. Choose **Layer 0** in the layer list. Use `Layers... > Generate from the tiles...` with tiles `1` and `3` ticked. It marks every cell that holds one of them, which completes layer 0.
 2. Choose layer 1 and the **Layer: paint** tool in the tool list. Left-click the eight `c` cells. The right button clears a cell. Do the same for layer 2 (the two `g` cells) and layer 3 (the two `f` cells).
-3. The list next to the layer offers **Current layer**, **All layers** and **Hidden**. *All layers* draws a small coloured square per layer in each cell. Use it to check your work. The other layer tools are *erase*, *fill* and *rectangle*.
+3. The list next to the layer offers **Current layer**, **All layers** and **Hidden**. *All layers* draws a small colored square per layer in each cell. Use it to check your work. The other layer tools are *erase*, *fill* and *rectangle*.
 
 ![All the layers at once: generators, chests and apples are small squares](img/t_map_layers_all.png)
 
@@ -515,7 +519,7 @@ Press `F5`, click the screen, and walk with the arrow keys. The warrior stops at
 
 Here is how the program works.
 
-Sprite positions use the full resolution of the display, 800 x 480, and the visible area starts at (48, 42). Tiles are 16 pixels wide on the half-resolution screen, so a map cell is 32 units and the 25 x 15 map fills the screen. A sprite image is 24 x 21 pixels, which is 48 x 42 units. Because every box is centred in its image, the sprite position that centres a sprite on the cell *(column, row)* is `(40+column*32, 36+row*32)`. The warrior starts in cell (1, 1), at position (72, 68).
+Sprite positions use the full resolution of the display, 800 x 480, and the visible area starts at (48, 42). Tiles are 16 pixels wide on the half-resolution screen, so a map cell is 32 units and the 25 x 15 map fills the screen. A sprite image is 24 x 21 pixels, which is 48 x 42 units. Because every box is centered in its image, the sprite position that centers a sprite on the cell *(column, row)* is `(40+column*32, 36+row*32)`. The warrior starts in cell (1, 1), at position (72, 68).
 
 `loadLevel("HUNT.LAY",&lay,379)` reads the whole file into `lay`. The first 4 bytes are the header, so the cell *(column, row)* is at `lay[4+row*25+column]`. `solidAt` converts a screen point into a cell and returns bit 0, the solid layer. `blocked` tests whether one of the four corners of the warrior's 24 x 24 box would be in a solid cell. That box is the collision box of the image, 6,5 to 17,16, doubled: 12..35 by 10..33 units from the corner of the sprite.
 
@@ -556,7 +560,7 @@ void placeItems() {
 	int t=0;
 	int f=0;
 	for(int i=0;i<375;i++) {
-		int x=40+(i%25)*32;                            // the sprite position that centres a sprite on the cell
+		int x=40+(i%25)*32;                            // the sprite position that centers a sprite on the cell
 		int y=36+(i/25)*32;
 		if((lay[4+i]&2)!=0&&t<8) {
 			tx[t]=x;
@@ -635,11 +639,11 @@ void banner(text msg) {
 	memSet(a,40,' ');
 	curPos(24,18);
 	print(msg);
-	memSet(a+0x0C80,40,0x1B);                      // the colours sit 0xC80 after the glyphs: yellow on black
+	memSet(a+0x0C80,40,0x1B);                      // the colors sit 0xC80 after the glyphs: yellow on black
 }
 ```
 
-`print` paints the cells it writes black on nothing, so the program repaints the colour bytes after printing. The colour buffer is `0xC80` bytes after the glyphs, at `0x1E80`. `0x12` is white on black, and `0x1B` is yellow on black. The state variable (`1` playing, `2` won, `3` dead) decides what the loop does:
+`print` paints the cells it writes black on nothing, so the program repaints the color bytes after printing. The color buffer is `0xC80` bytes after the glyphs, at `0x1E80`. `0x12` is white on black, and `0x1B` is yellow on black. The state variable (`1` playing, `2` won, `3` dead) decides what the loop does:
 
 ```c
 setup();
@@ -847,13 +851,13 @@ Some things to try. Stand in front of a generator and hold `Z`. Walk away from a
 
 The game now plays. This step adds a title screen, music and sound effects.
 
-Choose `File > New Asset > New Screen design` to open the screen designer. It edits an 80 x 40 text screen. Each cell has a glyph, one of the 256 of the machine's font, with a paper colour and an ink colour. Pick a glyph in the palette and a colour in the bar, then use the paint, box or fill tool, or the **write** tool: click a cell, then type. The title is built from `#` characters, with `DUNGEON` in orange over `HUNT` in red, and the instructions in white and cyan. The finished screen is `HUNT.SCR`.
+Choose `File > New Asset > New Screen design` to open the screen designer. It edits an 80 x 40 text screen. Each cell has a glyph, one of the 256 of the machine's font, with a paper color and an ink color. Pick a glyph in the palette and a color in the bar, then use the paint, box or fill tool, or the **write** tool: click a cell, then type. The title is built from `#` characters, with `DUNGEON` in orange over `HUNT` in red, and the instructions in white and cyan. The finished screen is `HUNT.SCR`.
 
 ![The screen designer with the title screen](img/t_screen.png)
 
 ![The title screen, as the game shows it](img/t_game_title.png)
 
-A `.SCR` file is 6400 bytes: the 3200 glyphs, then the 3200 colours, in the same layout as the text screen in the machine's memory (`0x1200` and `0x1E80`), plus a 2-byte checksum.
+A `.SCR` file is 6400 bytes: the 3200 glyphs, then the 3200 colors, in the same layout as the text screen in the machine's memory (`0x1200` and `0x1E80`), plus a 2-byte checksum.
 
 Choose `File > New Asset > New Tracker project` to open the tracker. It is a grid of 16 steps by 8 tracks: six FM voices, a drum track and a synth track. Each cell holds a note, an instrument and a velocity. The tune of DUNGEON HUNT is four patterns of 16 steps in A minor, at 108 beats per minute, played in a loop. The `SONG` band at the bottom shows four cards, one per pattern.
 
@@ -966,7 +970,7 @@ You have now been through every stage: drawing the assets in the editors, loadin
 
 When no document is open, double-click the empty editor area to get the Open dialog. It is the same dialog as File > Open (`Ctrl+O`).
 
-The editor has tabs, line numbers, and cut, copy, paste, undo and redo. It colours Lofi code: types, keywords, API functions, the `_xxx` built-in variables, numbers, text and comments. It also highlights the current line, the matching parentheses and the occurrences of the word under the cursor.
+The editor has tabs, line numbers, and cut, copy, paste, undo and redo. It colors Lofi code: types, keywords, API functions, the `_xxx` built-in variables, numbers, text and comments. It also highlights the current line, the matching parentheses and the occurrences of the word under the cursor.
 
 `Ctrl+F` finds text, with a count of the matches and options for case, whole word and regex. `Ctrl+H` replaces. `F3` and `Shift+F3` go to the next and the previous match. `Ctrl+Shift+F` finds in files and `Ctrl+G` goes to a line. `F2` sets or removes a bookmark, and `Ctrl+F2` goes to the next bookmark.
 
@@ -988,9 +992,9 @@ The preferences (`Ctrl+,`) set the theme, the language (English or Français, ap
 
 Studio analyses the program 0.5 s after you type. Errors and warnings are underlined and marked in the gutter, and the analysis fills the Problems panel and the outline of the program. A program with errors does not run. The analysis also applies rules of the compiler that were found on the machine. For example, a `<<` or `>>` shift is by a `byte`, never an `int`. It also estimates the size of the bytecode, with a model fitted on the `.BIN` files of the SD card, within 5%. The estimate is shown in the Memory Map panel, with a warning past the 32 KB of the code segment.
 
-The editor also opens `.txt`, `.md`, `.py`, `.c`, `.h`, `.cpp`, `.hpp`, `.cs`, `.js`, `.asm`, `.s`, `.json` and any other text file. The extension decides what a file is. A `.SRC` is a Lofi program. The other files get the colours of their language (keywords, types, numbers, strings, line and block comments), a completion made of the keywords and of the words of the file, and `Ctrl+/` with the comment mark of the language. They get none of the checks of Lofi: nothing is underlined, the size limit does not apply, and `F5` runs the program of the project, or nothing when no project is open. Such a file keeps its encoding (UTF-8, with or without a byte order mark, or Latin-1) and its line ends (CR LF or LF). The status bar shows the name of the language.
+The editor also opens `.txt`, `.md`, `.py`, `.c`, `.h`, `.cpp`, `.hpp`, `.cs`, `.js`, `.asm`, `.s`, `.json` and any other text file. The extension decides what a file is. A `.SRC` is a Lofi program. The other files get the colors of their language (keywords, types, numbers, strings, line and block comments), a completion made of the keywords and of the words of the file, and `Ctrl+/` with the comment mark of the language. They get none of the checks of Lofi: nothing is underlined, the size limit does not apply, and `F5` runs the program of the project, or nothing when no project is open. Such a file keeps its encoding (UTF-8, with or without a byte order mark, or Latin-1) and its line ends (CR LF or LF). The status bar shows the name of the language.
 
-Saving a file changes no byte that you did not edit, and the line endings stay as they were, CR LF or LF. The control codes of the Micro-8 inside text literals, such as the newline 0x0D or the colour codes, are shown as control pictures (␍ ␐…). Edit > Insert Control Glyph inserts one.
+Saving a file changes no byte that you did not edit, and the line endings stay as they were, CR LF or LF. The control codes of the Micro-8 inside text literals, such as the newline 0x0D or the color codes, are shown as control pictures (␍ ␐…). Edit > Insert Control Glyph inserts one.
 
 ## 7. Run & Debug
 
@@ -1038,7 +1042,7 @@ The Tools menu contains the array-index checking (disabled as on the real machin
 | Sprite boxes | The collision box of every sprite that is on the screen (the four bytes at the end of its image, set in the sprite editor), with the sprite's number, inside the dotted outline of its 24 x 21 image. The box is green, and red while it touches another sprite, which is what `isSprSpr` answers. |
 | Sprites parked at 0,0 | The sprites left at X=0, Y=0, which is how a sprite is hidden, listed in a strip at the bottom. They all sit on top of each other, so a collision test between two of them is true until one of them is placed (appendix C). |
 | Tile grid | The 16 x 16 tiles (32 x 32 screen pixels, 25 x 15) with their column and row numbers, following the scroll registers. |
-| Collision layers | The layers of a `.LAY` file over the cells, with the colour each layer has in the tile map editor (yellow, blue, green, red, purple, teal, orange, white). Studio takes the `.LAY` next to the program that runs, the one named like it first. **Layers file** picks another, and each **Layer** entry turns one layer on or off. A cell in several layers is striped. |
+| Collision layers | The layers of a `.LAY` file over the cells, with the color each layer has in the tile map editor (yellow, blue, green, red, purple, teal, orange, white). Studio takes the `.LAY` next to the program that runs, the one named like it first. **Layers file** picks another, and each **Layer** entry turns one layer on or off. A cell in several layers is striped. |
 | Readout under the pointer | A bar at the bottom of the screen: the pixel, the same point in sprite units (X + 48, Y + 42, what `sprPos` takes), the tile cell and its number in the tile buffer, the text cell (80 x 40), the sprites whose box is under the pointer, and the layers of the cell. |
 
 A `.LAY` file is data of your own program, and Studio cannot know where the program keeps its copy. The layers are therefore drawn from the first tile cell, and they only follow the scroll registers. A program that moves a map bigger than the screen with its own offset shows its layers out of place.
@@ -1058,28 +1062,37 @@ The converter turns the image into one of these:
 
 The converter warns past 256 tiles or 256 sprites.
 
-The settings are the fit (fit, fill, stretch or 1:1), the resampling, the brightness, the contrast, the saturation, the palette, the dithering (none, Floyd-Steinberg or Bayer 4×4) and the transparency of index 0. The palette is optimized for the image, or loaded from a `.PAL`, or edited by hand: click a colour to pick one of the 512 colours. A before/after comparison and a zoom show the result.
+The settings are the fit (fit, fill, stretch or 1:1), the resampling, the brightness, the contrast, the saturation, the palette, the dithering (none, Floyd-Steinberg or Bayer 4×4) and the transparency of index 0. The palette is optimized for the image, or loaded from a `.PAL`, or edited by hand: click a color to pick one of the 512 colors. A before/after comparison and a zoom show the result. The mouse wheel over the preview zooms around the pointer, up to x48, and dragging moves the picture.
 
 The files are exported to a folder you choose, with Lofi code ready to paste: the `import(...)` calls, the palette addresses and the activation of the layers.
 
-The **Asset viewer** tab opens existing `.BMP`, `.SPR` and `.TLS` files with their palette, which it finds automatically. It shows the collision boxes in magenta and exports to PNG. The formats were checked on the files of the SD card: the `.BMP` of MOUNTAIN converts back to an identical file, and so do the sprites.
+The **Asset browser** tab lists, on the left, the files of the open project, or those of the program in front when there is no project: code, sprites, tiles and maps, pictures, palettes, sounds and music. It is the list of the **Assets** panel (§9.9), with a large preview beside it:
+
+- One click shows the file: the pictures with their palette, which it finds automatically, and the collision boxes of the sprites in magenta.
+- Each kind has its preview. A **map** is drawn with its tile-set; when it has no header, **Width** is its width in tiles, proposed from what it holds. A **tune** is drawn whole, a track a line (FM1 to FM6, DRM, SYN), and **Play** plays it; **Play** also plays a note of an `.INS` instrument, or a `.WAV` file. A **palette** is shown as large squares. A **text** can be read, and any other file shows its first bytes.
+- A palette you click, or open with **Palette...**, stays for the files that have none.
+- A double click, or **Open in editor**, opens the file in the editor made for it. The window of Studio comes in front, and the browser stays open behind it. A picture you save there is up to date when you come back.
+- **Open asset...** shows a `.BMP`, `.SPR` or `.TLS` file from anywhere else. It begins in the `DEMOS` folder of the card, then in the last folder you used. If you opened a project or chose another root, it begins there.
+- **Save as PNG...** writes the picture as you see it.
+
+The formats were checked on the files of the SD card: the `.BMP` of MOUNTAIN converts back to an identical file, and so do the sprites.
 
 The converter also reads and writes pictures of other systems. Besides PNG, JPG, GIF, TGA, PCX, ICO and WebP, it opens Amiga IFF (`.iff`), Commodore 64 Koala (`.kla`) and ZX Spectrum (`.scr`) pictures. **Export for other systems...** writes the converted picture as one of these:
 
 - PNG (indexed, with transparency), GIF, BMP, TGA, PCX or JPEG,
 - an ICO icon with several sizes,
-- an Amiga IFF ILBM (up to 32 colours),
-- a C64 Koala (160×200, the C64 palette, 4 colours a cell),
-- a ZX Spectrum screen (256×192, colour clash),
+- an Amiga IFF ILBM (up to 32 colors),
+- a C64 Koala (160×200, the C64 palette, 4 colors a cell),
+- a ZX Spectrum screen (256×192, color clash),
 - tile sheets for the NES (CHR, 2 bits), the Game Boy (2 bits), the Super Nintendo (4 bits planar), the Mega Drive (4 bits packed) and the Master System / Game Gear, each with its palette in the bytes of the system.
 
-The 3 bits a colour of the Micro-8 are also the depth of the Mega Drive, so a Mega Drive palette is exact. Before it writes, the dialog says what will be lost: too many colours, sizes that are not a multiple of 8, a pixel size, index 0 for transparent pixels, dithering.
+The 3 bits a color of the Micro-8 are also the depth of the Mega Drive, so a Mega Drive palette is exact. Before it writes, the dialog says what will be lost: too many colors, sizes that are not a multiple of 8, a pixel size, index 0 for transparent pixels, dithering.
 
 ## 9. Asset Editors
 
 These editors are the desktop equivalents of the tools on the SD card (SPRITED, MAPED, IMAGED, SOUNDED, SCREENED and the built-in tracker).
 
-Each editor opens in a tab next to the code. Open one from the toolbar, from Tools or File > New Asset, with a double-click on a file in the tree, or with a drag and drop. `Ctrl+S` saves, and undo, redo, copy and paste are in the Edit menu. A file of the SD card that is read and then written back by an editor is identical to the original. The tests check it.
+Each editor opens in a tab next to the code. Open one from the toolbar, from Tools or File > New Asset, with a double-click on a file in the tree, or with a drag and drop. `Ctrl+S` saves, and undo, redo, copy and paste are in the Edit menu. A file of the SD card that is read and then written back by an editor is identical to the original. The tests check it. Some editors write several files of the same name, such as a picture and its palette. When one of them is already in the folder and was not opened in the tab, Studio asks before it replaces it, and `No` writes nothing.
 
 ### 9.1. Sprite editor
 
@@ -1089,8 +1102,8 @@ The sprite editor works on a `.SPR` file with its `.PLA` and `.PLB` palettes. A 
 
 - The list of thumbnails has new, duplicate, delete and move.
 - You draw pixel by pixel with the pencil, eraser, line, rectangle, oval, fill and eyedropper, and with a selection that moves, copies and pastes. There are X and Y mirrors, brush sizes 1 to 4, a zoom with the wheel, a grid, and an onion skin that shows the previous sprite transparently.
-- Undo is kept per sprite. The palette editor has 512 colours and edits palettes A and B.
-- The AABB collision box is set in its fields or fitted automatically. The editor also flips the sprite and replaces or swaps colours.
+- Undo is kept per sprite. The palette editor has 512 colors and edits palettes A and B.
+- The AABB collision box is set in its fields or fitted automatically. The editor also flips the sprite and replaces or swaps colors.
 - The animation preview takes a range and a number of frames per second. The editor imports a sheet and exports to PNG.
 
 The import button reads a sheet from another tool. It takes:
@@ -1098,7 +1111,7 @@ The import button reads a sheet from another tool. It takes:
 - an Aseprite file (`.ase`, `.aseprite`): its frames, named after its tags, with the layers flattened,
 - a picture (PNG, GIF, ICO, IFF...) with the description found next to it: an Aseprite or TexturePacker JSON, a Unity `.png.meta`, a Godot `.tres` or a Tiled `.tsx`,
 - a plain grid,
-- the tile file of a console: NES `.chr`, Game Boy `.2bpp`, SNES `.4bpp`, Mega Drive or Master System `.bin`, with the `.pal` next to it for the colours.
+- the tile file of a console: NES `.chr`, Game Boy `.2bpp`, SNES `.4bpp`, Mega Drive or Master System `.bin`, with the `.pal` next to it for the colors.
 
 The dialog counts the cells it finds. It lets you set the grid (cell size, margin, spacing), leave out the empty cells and fit each cell to 24×21. An enlargement by a whole number keeps the pixels sharp.
 
@@ -1134,7 +1147,7 @@ The import button reads a map back from text, CSV, JSON (Studio's own, or a map 
 
 The editor reads two shapes of each file. A `.TLS` is raw, with its `.PAL` beside it, or has the tile editor's own shape, with a 48-byte palette in front. A `.LVL` has a 4-byte header (width, height) or is raw. For a raw file Studio asks for the width, as with the 80×24 level of the TILES demo.
 
-The map has 8 layers, like MAPED on the machine. They can hold collision, paths or triggers. What a layer means is up to your program. Pick the layer in the **Layer** list, where each has its own colour, then use the four layer tools: paint, erase, fill and rectangle. The left button sets a cell and the right button clears it. The list next to it shows the current layer, all of them as small squares, or none. The **Layers...** menu generates a layer from the tiles you tick (every cell that holds one of them), inverts or clears the layer, and loads or saves a `.LAY` file. Layers follow the map when it is resized, and undo and redo bring them back with the tiles.
+The map has 8 layers, like MAPED on the machine. They can hold collision, paths or triggers. What a layer means is up to your program. Pick the layer in the **Layer** list, where each has its own color, then use the four layer tools: paint, erase, fill and rectangle. The left button sets a cell and the right button clears it. The list next to it shows the current layer, all of them as small squares, or none. The **Layers...** menu generates a layer from the tiles you tick (every cell that holds one of them), inverts or clears the layer, and loads or saves a `.LAY` file. Layers follow the map when it is resized, and undo and redo bring them back with the tiles.
 
 A `.LAY` file has the MAPED format: width, height, then one byte per cell, with one bit per layer. It is saved next to the map (`LEVEL.LVL` gives `LEVEL.LAY`) and loaded with it. A program reads it with `import`, like the map.
 
@@ -1144,19 +1157,19 @@ The bitmap editor works on a 400×240 `.BMP` and its `.PAL`. It has the same too
 
 ![Bitmap editor: full 400x240 canvas, palette, guide grid](img/05_bitmap_editor.png)
 
-- It has a 16-colour palette and a 16×16 guide grid.
+- It has a 16-color palette and a 16×16 guide grid.
 - An image can be imported with fitting, dithering and an optimized palette.
 - An image can be pasted from the clipboard. The editor exports to PNG.
 
-The **Layers** group keeps a list of layers. The first one is the background. The commands are new, duplicate, delete, up, down, merge down and flatten. Tick a layer to show or hide it, and double-click it to rename it. The tools draw on the current layer. Above the background, the eraser makes transparent pixels (the checkerboard shows through) and the picker takes the colour that shows. Select, move and paste work on the layer. Every change of the layers is an undo step.
+The **Layers** group keeps a list of layers. The first one is the background. The commands are new, duplicate, delete, up, down, merge down and flatten. Tick a layer to show or hide it, and double-click it to rename it. The tools draw on the current layer. Above the background, the eraser makes transparent pixels (the checkerboard shows through) and the picker takes the color that shows. Select, move and paste work on the layer. Every change of the layers is an undo step.
 
 Saving writes the result of the layers. The `.BMP` holds the merged picture, which is what the machine reads. `NAME.LAYERS.json`, next to it, keeps the layers, so the file opens with them again as long as the picture file has not been changed by another tool. The machine ignores `NAME.LAYERS.json`.
 
-*Import > Picture on a new layer...* (or *Clipboard picture on a new layer*) puts a PNG, GIF, ICO, IFF, Koala... on a layer of its own. The picture is fitted to the canvas, and what it does not cover is left empty. Several pictures are composed this way, then moved with the Select tool. The picture keeps the current palette, or builds the best 16 colours, which changes the other layers too.
+*Import > Picture on a new layer...* (or *Clipboard picture on a new layer*) puts a PNG, GIF, ICO, IFF, Koala... on a layer of its own. The picture is fitted to the canvas, and what it does not cover is left empty. Several pictures are composed this way, then moved with the Select tool. The picture keeps the current palette, or builds the best 16 colors, which changes the other layers too.
 
 *Canvas size* sets the size of the picture. The choices are the Micro-8 bitmap (400×240), an icon (official sizes only: 16, 24, 32, 48, 64, 128, 256 or 512), a sprite, a tile, or any size up to 1024. It also sets whether the background is transparent.
 
-Paint opens and saves ICO, PNG, GIF, TGA, PCX and Amiga IFF, and opens C64 Koala and ZX Spectrum pictures. An ICO is written with the official sizes (16, 24, 32, 48, 64, 128, 256) that fit the picture, and the sizes of the opened file are kept. A picture that is not square is centred on a square. An ICO stops at 256, so a 512 icon is saved as PNG. The transparency is kept. Only a 400×240 picture can be saved as a Micro-8 `.BMP`. Whatever is opened is converted to the 16 colours of 3 bits of the Micro-8, and saving writes that version. Use Export to keep the original format.
+Paint opens and saves ICO, PNG, GIF, TGA, PCX and Amiga IFF, and opens C64 Koala and ZX Spectrum pictures. An ICO is written with the official sizes (16, 24, 32, 48, 64, 128, 256) that fit the picture, and the sizes of the opened file are kept. A picture that is not square is centered on a square. An ICO stops at 256, so a 512 icon is saved as PNG. The transparency is kept. Only a 400×240 picture can be saved as a Micro-8 `.BMP`. Whatever is opened is converted to the 16 colors of 3 bits of the Micro-8, and saving writes that version. Use Export to keep the original format.
 
 **Export for other systems...** writes the picture in any format of §8 (PNG, GIF, TGA, PCX, JPEG, ICO with the sizes ticked, Amiga IFF, C64, ZX Spectrum, NES, Game Boy, SNES, Mega Drive, Master System), with a warning for what will be lost.
 
@@ -1183,7 +1196,7 @@ The wave editor works on `.wav` files. It shows the waveform with a selection, a
 
 The send button of the sound editor turns an FM instrument or a sound of the digital synth into a sample. It asks for the note, how long it is held, how long the whole sound is, and the format it opens in: PCM at 44.1, 32 or 16 kHz, or converted to the DPCM of the Micro-8 (see below). Tools > Sound of this Run feeds the wave editor with the sound of a program in the same way.
 
-Micro-8 DPCM (4-bit) is the format of the drum kit. The sound is resampled to the rate of the kit (32 kHz, or 16 kHz for the kicks), mixed down to mono and normalised, then turned into 4-bit codes. Each code is one of the 16 steps that the hardware adds to an 8-bit accumulator, and the accumulator is the audio. What the editor then shows and plays is therefore what the codes sound like. The signal to noise ratio is shown, and the Undo button gives the original back. **Save as `.DPC`** writes the codes, two a byte, the high one first, with no header. A `.DPC` opens again in the wave editor at 32 kHz (use Resample for a kick). The drum kit of the machine is in the ROM of the FPGA, so no program loads a `.DPC` into it. The file gives you the format, for your own player or tools.
+Micro-8 DPCM (4-bit) is the format of the drum kit. The sound is resampled to the rate of the kit (32 kHz, or 16 kHz for the kicks), mixed down to mono and normalized, then turned into 4-bit codes. Each code is one of the 16 steps that the hardware adds to an 8-bit accumulator, and the accumulator is the audio. What the editor then shows and plays is therefore what the codes sound like. The signal to noise ratio is shown, and the Undo button gives the original back. **Save as `.DPC`** writes the codes, two a byte, the high one first, with no header. A `.DPC` opens again in the wave editor at 32 kHz (use Resample for a kick). The drum kit of the machine is in the ROM of the FPGA, so no program loads a `.DPC` into it. The file gives you the format, for your own player or tools.
 
 ### 9.6. Tracker
 
@@ -1209,15 +1222,15 @@ The files were compared with those of the two versions of the on-device tracker 
 
 ### 9.7. Screen designer
 
-The screen designer edits `.SCR` files. It is a generic editor for the 80×40 text screen, with its glyphs and colours, in the style of the system tools (SPRITED, SOUNDED, MAPED).
+The screen designer edits `.SCR` files. It is a generic editor for the 80×40 text screen, with its glyphs and colors, in the style of the system tools (SPRITED, SOUNDED, MAPED).
 
-![Screen designer: glyph palette, paper/ink colour bar, paint tools](img/09_screen_designer.png)
+![Screen designer: glyph palette, paper/ink color bar, paint tools](img/09_screen_designer.png)
 
-- The glyph palette has all 256 glyphs of the font of the machine. The paper and ink colour bar uses the default text palette of the machine.
+- The glyph palette has all 256 glyphs of the font of the machine. The paper and ink color bar uses the default text palette of the machine.
 - The tools are paint, box, circle, fill and write, with an eyedropper, a zoom and undo/redo. Write works like a typewriter: a click places a cursor, then you type.
-- `Ctrl+←/→` cycles the ink colour, and `Ctrl+↑/↓` the paper colour.
+- `Ctrl+←/→` cycles the ink color, and `Ctrl+↑/↓` the paper color.
 
-A `.SCR` file is 6400 bytes: 3200 glyphs, then 3200 colours. Any Lofi program displays it with `import(name,0x1200,6400)`. A corrupted file is refused on load.
+A `.SCR` file is 6400 bytes: 3200 glyphs, then 3200 colors. Any Lofi program displays it with `import(name,0x1200,6400)`. A corrupted file is refused on load.
 
 ### 9.8. Micro-8 Library
 
@@ -1230,7 +1243,7 @@ Edit > Insert Micro-8 Library... pastes ready-made Lofi functions into the curre
 | `sprites` | `loadSprites` / `saveSprites` | `.SPR`, 256 bytes a sprite, from a given number |
 | `tiles` | `loadTiles` / `saveTiles` | `.TLS`, 128 bytes a 16x16 tile |
 | `level` | `loadLevel` / `saveLevel` | `.LVL`, one tile number a cell, in a byte array |
-| `screen` | `loadScreen` / `saveScreen` | `.SCR` 3200 glyphs + 3200 colours (the Screen designer's) |
+| `screen` | `loadScreen` / `saveScreen` | `.SCR` 3200 glyphs + 3200 colors (the Screen designer's) |
 | `song` | `songLoad` / `songStart` / `songTick` / `songStop` | tracker project `.M8S`, played by the PLAYER core |
 
 All these functions return `true` on success (`_fError` is 0). A damaged `.SCR` is refused. The end of `M8LIB.SRC` (`//@main`) is a self-test that runs as it is (F5). It writes and reads back every kind of file, tries the game blocks below that need neither a pad nor a sound, and plays `NEWSONG.M8S` when there is one.
@@ -1242,10 +1255,10 @@ The same menu has game blocks, for the code that almost every game writes again.
 | `pad` | `padRead` / `padDown` / `padHit` / `padUp` | the pad with edges. Call `padRead()` once a frame, then test a mask (A 1, B 2, Select 4, Start 8, Up 16, Down 32, Left 64, Right 128). `padHit` is true only on the frame a button goes down |
 | `timer` | `tmSet` / `tmTick` / `tmDone` / `tmEvery` | 8 countdown timers in frames. `tmEvery(i,12)` is true once every 12 frames, for a rate of fire or a spawner |
 | `state` | `stGo` / `stTick` / `stIs` | the state of the game (title, play, game over) in `st`, and the frames it has lasted in `stAge` |
-| `layer` | `layLoad` / `layCell` / `layPoint` / `layBox` / `layFind` / `layCount` / `layX` / `layY` | collisions and placement from the `.LAY` of a 25 x 15 map (`layCell(col,row)` gives the layer bits of a cell). `layBox(px,py,12,10,24,24,1)` asks whether a 24 x 24 box inside a sprite placed at `px,py` touches layer 0 (outside the screen counts as a wall). `layFind(2,0)` is the first cell of layer 1, and `layX`, `layY` give the sprite position that centres a sprite on a cell |
+| `layer` | `layLoad` / `layCell` / `layPoint` / `layBox` / `layFind` / `layCount` / `layX` / `layY` | collisions and placement from the `.LAY` of a 25 x 15 map (`layCell(col,row)` gives the layer bits of a cell). `layBox(px,py,12,10,24,24,1)` asks whether a 24 x 24 box inside a sprite placed at `px,py` touches layer 0 (outside the screen counts as a wall). `layFind(2,0)` is the first cell of layer 1, and `layX`, `layY` give the sprite position that centers a sprite on a cell |
 | `phys` | `physPlace` / `physStep` / `physJump` / `physTouch` / `physBox` / `physBlocked` / `physRebound` | gravity, jumps, walls and bounces for sprites on a layer of the `.LAY` (it brings `layer`). A body is a sprite from 0 to 31, its position and speed are in 1/16 pixel (`physX[i]/16` is the `sprPos` position). `physStep(i,mask)` applies gravity and drag, then moves the body one pixel at a time and stops it at the cells of the layers in `mask`. The body never goes through a wall, whatever its speed, and `physGnd[i]` tells whether it stands on something. `physJump(i,88)` jumps 38 pixels high, from the ground only. `physTouch(i,mask)` tells whether the body overlaps a layer (coins, spikes). `physBox` sets the box that hits walls. `physGrav`, `physFall`, `physDrag` and `physBounce` (0 to 16) are plain globals, and `physGrav=0` gives a top-down game that slides along the walls. `physBlocked` and `physRebound` are its helpers. There are no slopes and no moving platforms: a body meets whole cells. `Examples/OS/BSMCODE/GRAVITY/GRAVITY.SRC` is a game made with it. A robot walks, jumps and flies through seven rooms, each with its own gravity (earth, moon, heavy, ice, springs, a storm that changes the world, space with none). It takes the energy cells, avoids drones made with the entity table of section 9.11 and reaches the exit. Its tutorial is on the website |
 | `ent` | `entNew` / `entKill` / `entStep` / `entTouch` / `entClear` / `entCount` | shots and enemies as a pool of sprites, each with a speed. `entNew(1,4,2,x,y,7,0)` takes the first free sprite from 1 to 4, `entStep` moves them all, `entTouch(0,5,8)` is the first live one among sprites 5 to 12 that touches sprite 0 |
-| `hud` | `hudFill` / `hudPrint` | text with its colour, since `print` paints black on nothing. The colour is background * 16 + letters |
+| `hud` | `hudFill` / `hudPrint` | text with its color, since `print` paints black on nothing. The color is background * 16 + letters |
 | `sfx` | `sfxPlay` / `sfxTick` | a short sound on FM voice 5, cut after the number of frames you give |
 
 This loop moves a warrior that walks and throws axes. It needs `pad`, `timer` and `ent` ticked:
@@ -1484,7 +1497,7 @@ Studio reads and writes the files of the machine in the machine's own format, so
 | `.LVL`, `.MAP` | the map: width (2 bytes, little endian), height (2 bytes), then one byte a cell, the tile number. A file without the 4-byte header is read as a raw grid (Studio asks for its width) |
 | `.LAY` | the layers of a map, same header as `.LVL`, then one byte a cell, **one bit a layer** (bit 0 is layer 0, up to 8 layers) |
 | `.BMP` | 48000 bytes: the 400 x 240 picture, 4 bits a pixel |
-| `.SCR` | 6400 bytes: 3200 glyphs then 3200 colours (high nibble paper, low nibble ink) of the 80 x 40 text screen, optionally followed by 2 bytes of checksum (Fletcher-16) |
+| `.SCR` | 6400 bytes: 3200 glyphs then 3200 colors (high nibble paper, low nibble ink) of the 80 x 40 text screen, followed by 2 bytes of checksum (Fletcher-16) |
 | `.INS` | 54 bytes: one YM2612 instrument |
 | `.SYN` | 16 bytes: the digital synth's registers (Studio's own format) |
 | `.M8S` | a tracker project: starts with `M8S1`, then the song settings, the patterns (tracks as lists of events, repeated or transposed tracks stored as references) and the instrument bank |
@@ -1516,7 +1529,7 @@ Check these points, in this order:
 2. `sprUpdt()` was called after `sprPos`.
 3. The position is inside the visible area, X 48 to 847 and Y 42 to 521. (0,0) hides a sprite.
 4. The image number exists.
-5. The palette of the sprite holds the colours you think. Index 0 is transparent.
+5. The palette of the sprite holds the colors you think. Index 0 is transparent.
 
 The **Hardware** panel shows the values of the registers.
 
@@ -1524,7 +1537,7 @@ The **Hardware** panel shows the values of the registers.
 
 Hidden sprites sit at (0,0), where they overlap each other. Make sure a sprite has been placed and shown (`sprUpdt()`) before you test it, as the tutorial does at the end of `startGame`. `View > Overlays` shows it: *Sprites parked at 0,0* lists them, and *Sprite boxes* turns red what touches.
 
-**The colours are wrong.**
+**The colors are wrong.**
 
 The sprite, tile and bitmap palettes start with the default values of the machine, which are not those of your picture. Load a `.PAL` or `.PLA` (`loadPal`), or set the values with `poke` to `0x1170` (tiles), `0x11A0` (bitmap), `0x11D0` and `0x2FA0` (sprites).
 
@@ -1538,7 +1551,7 @@ Add the cast: `sprPos((byte)(3+i),x,y)`. The compiler of the machine refuses the
 
 **Printed text is black.**
 
-`print` writes black on transparent. Set the colour bytes (`0x1E80`) after printing, or use the colour control glyphs of the machine's `print`.
+`print` writes black on transparent. Set the color bytes (`0x1E80`) after printing, or use the color control glyphs of the machine's `print`.
 
 **A file is not found on the machine.**
 
@@ -1556,10 +1569,10 @@ A frame does too much. Move work out of the loop (precompute tables, test fewer 
 
 `Tools > Sound` must be on. For FM sounds, a program has to call `ymInit()` and `ymVoice()` before `ymNoteOn()`. For songs, `songLoad()` does it.
 
-**The layer colours are hard to see on my map.**
+**The layer colors are hard to see on my map.**
 
-Each layer has a fixed colour (yellow, blue, green, red, purple, teal, orange, white). Use *All layers* to see small squares, or use another layer for the same data.
+Each layer has a fixed color (yellow, blue, green, red, purple, teal, orange, white). Use *All layers* to see small squares, or use another layer for the same data.
 
 **Where are Studio's settings?**
 
-They are in the `data` folder next to `Micro8Studio.exe`. Studio writes nothing outside it, so the whole folder moves to another PC as it is.
+In the portable version, they are in the `data` folder next to `Micro8Studio.exe`, and the whole folder moves to another PC as it is. In the installed version, they are in `%APPDATA%\BSM\Micro8Studio`, and your card is in the Datas folder (§1).

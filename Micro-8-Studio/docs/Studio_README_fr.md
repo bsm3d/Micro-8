@@ -14,14 +14,14 @@ Le Micro-8 et Lofi ont été créés par Franck Sauer. Le matériel, les command
 
 Studio contient un AI Assistant. Il répond aux questions à partir du manuel du Micro-8, et il peut aussi travailler dans Studio : lire le code, écrire, composer, dessiner et lancer le programme.
 
-Studio n'a ni télémétrie, ni compte, ni vérification de mise à jour. Il n'envoie rien sur vous ni sur votre travail, à une exception près : un service d'IA en ligne, si vous en choisissez un dans l'assistant. Les deux services proposés sont Mistral (une société européenne, soumise au RGPD) et Anthropic. Avec l'un ou l'autre, chaque question envoie :
+Studio n'a ni télémétrie, ni compte, ni vérification de mise à jour. Il n'envoie rien sur vous ni sur votre travail, à une exception près : un service d'IA en ligne, si vous en choisissez un dans l'assistant. Le seul service en ligne proposé est Anthropic. Avec lui, chaque question envoie :
 
 - la question,
 - les sections du manuel trouvées pour elle,
 - les derniers messages de la conversation (20 au plus),
 - le code du fichier ouvert dans l'éditeur.
 
-Quand la case *Studio* est cochée, ce qui est le réglage par défaut, l'assistant envoie aussi ce qu'il lit dans Studio : le code, le projet du tracker, les sprites, la carte de tuiles et la liste des onglets ouverts avec leurs dossiers. Quand la case *Web* est cochée, par défaut elle aussi, le service peut chercher sur le web, et Mistral garde alors la conversation de son côté.
+Quand la case *Studio* est cochée, ce qui est le réglage par défaut, l'assistant envoie aussi ce qu'il lit dans Studio : le code, le projet du tracker, les sprites, la carte de tuiles et la liste des onglets ouverts avec leurs dossiers. Quand la case *Web* est cochée, par défaut elle aussi, le service peut chercher sur le web.
 
 L'assistant demande avant d'écrire quoi que ce soit dans Studio, et vous répondez Allow ou Deny dans le chat. Il ne demande pas avant de lire. Décocher *Studio* et *Web* limite l'envoi aux quatre éléments de la liste ci-dessus. Avec un modèle de votre ordinateur (llama.cpp), rien ne quitte l'ordinateur.
 
@@ -88,13 +88,17 @@ Studio réunit cinq choses dans une seule fenêtre :
 
 L'éditeur de code colore aussi les fichiers Python, C, C++, assembleur et JSON (§6).
 
-Pour installer la version portable, décompressez-la n'importe où, sur un disque ou une clé USB, puis lancez `Micro8Studio.exe`. L'installeur copie les mêmes fichiers dans Program Files ou dans le dossier de votre choix. Le dossier contient `runtime\` et `Examples\`, où se trouvent le mode d'emploi du Micro-8 et `OS\`, la carte SD par défaut. Studio range ses réglages dans `data\`, à côté de l'`.exe`, et n'écrit rien dans le registre : le dossier se copie tel quel sur un autre PC. Le cœur de l'émulateur est compilé pour trois types de processeur : x86-64, AVX2 et AVX-512. Studio en choisit un au lancement et l'affiche dans Help > About.
+Pour installer la version portable, décompressez-la n'importe où, sur un disque ou une clé USB, puis lancez `Micro8Studio.exe`. L'installeur copie les mêmes fichiers dans Program Files ou dans le dossier de votre choix. Le dossier contient `Examples\`, où se trouvent le mode d'emploi du Micro-8 et `OS\`, la carte SD par défaut. La version portable range ses réglages dans `data\`, à côté de l'`.exe` : le dossier se copie tel quel sur un autre PC. La version installée range ses réglages dans `%APPDATA%\BSM\Micro8Studio` et votre carte dans le dossier Datas : une mise à jour du programme n'écrase donc jamais vos programmes. Studio n'écrit rien dans le registre.
 
-Le Micro-8 garde ses fichiers sur une carte SD. Dans Studio, un dossier tient lieu de carte. On l'appelle la racine, et c'est par défaut `Examples\OS`, à côté de l'application. Chaque fichier qu'un programme ouvre (`import`, `export`, `fOpen`…) est cherché dans ce dossier, comme il le serait sur la carte. Pour utiliser un autre dossier, par exemple une copie de votre propre carte, cliquez sur `Root...` dans le panneau Files. Les noms de fichiers suivent les règles FAT de la carte : 8 caractères et une extension de 3 lettres, comme `HUNT.SRC` ou `LEVEL1.LVL`.
+**Configuration requise.** Windows 10 ou Windows 11, 64 bits. Un processeur 64 bits avec AVX2 et FMA3 (Intel Core de 4e génération ou plus récent, AMD Ryzen). Sur un processeur plus ancien, Studio ouvre une fenêtre qui indique ce qu'il faut, puis se ferme.
+
+Le Micro-8 garde ses fichiers sur une carte SD. Dans Studio, un dossier tient lieu de carte. On l'appelle la racine. Dans la version portable, c'est `Examples\OS`, à côté de l'application. Dans la version installée, c'est `Micro8Studio\OS` dans le dossier Datas, rempli avec les exemples au premier démarrage. Chaque fichier qu'un programme ouvre (`import`, `export`, `fOpen`…) est cherché dans ce dossier, comme il le serait sur la carte. Pour utiliser un autre dossier, par exemple une copie de votre propre carte, cliquez sur `Root...` dans le panneau Files. Les noms de fichiers suivent les règles FAT de la carte : 8 caractères et une extension de 3 lettres, comme `HUNT.SRC` ou `LEVEL1.LVL`.
 
 Studio cible l'OS 0.9 du Micro-8. La version est affichée dans la barre d'état et dans About. L'analyseur, l'émulateur et l'estimation de taille suivent les règles de ce firmware, trouvées en compilant des programmes sur la console.
 
 Le thème se règle dans View > Dark / Light Theme ou dans Preferences. La langue de l'interface, anglais ou français, se règle dans Preferences et change après un redémarrage. Au lancement, Studio affiche un écran de démarrage avec ses étapes de chargement. Lancez-le avec `--no-splash` pour ne pas l'afficher.
+
+**Le dossier Datas.** Il contient ce que vous créez, pour toutes mes applications. C'est le dossier donné par la variable `BSM_DATAS`, sinon celui écrit dans `%APPDATA%\BSM\datas.json` (`{"root": "E:\\Datas"}`), sinon `D:\Datas`. Quand son disque n'est pas là, Studio travaille dans `%APPDATA%\BSM\Datas` et, si votre carte était sur ce disque, le dit une fois dans le panneau Output. Un PC sans disque `D:` n'a rien à régler : la carte reste dans `%APPDATA%\BSM\Datas`. Quand le disque revient, le démarrage suivant y recopie vos fichiers. Rien n'est écrasé : un fichier différent de celui de la carte va dans un dossier `Saved without the disk`, à côté de la carte. Une nouvelle version ajoute ses nouveaux exemples à la carte et laisse tels quels les fichiers déjà là. Le désinstalleur ne supprime jamais le dossier Datas.
 
 ## 2. Visite de la fenêtre
 
@@ -112,16 +116,16 @@ La fenêtre comporte sept zones :
 
 `View > Focus Mode` (`Ctrl+Shift+M`) masque tous les panneaux quand il faut de la place. Un panneau peut être détaché de la fenêtre, ou posé sur un autre écran, puis remis en place.
 
-L'AI Assistant fonctionne avec trois fournisseurs : Anthropic, Mistral, ou un modèle de votre ordinateur avec **llama.cpp**. Anthropic et Mistral demandent une clé d'API, que Studio garde dans ses réglages.
+L'AI Assistant fonctionne avec deux fournisseurs : Anthropic, ou un modèle de votre ordinateur avec **llama.cpp**. Anthropic demande une clé d'API, que Studio garde dans ses réglages.
 
-Pour utiliser llama.cpp, choisissez *llama.cpp (local)* et appuyez sur **Server...**. Studio démarre et arrête `llama-server` pour vous :
+Pour utiliser llama.cpp, choisissez *llama.cpp (local)* et posez votre question. Studio cherche `llama-server` et un modèle sur votre ordinateur et démarre le serveur à la première question ; une jauge montre où il en est, et la question part quand le serveur est prêt. **Server...** montre ce qui a été trouvé et permet de le changer :
 
-1. Indiquez le programme, `llama-server`. Studio le trouve dans le PATH, ou vous le choisissez avec *Browse*.
-2. Indiquez un fichier modèle (`.gguf`).
+1. Le programme, `llama-server` : celui que vous choisissez avec *Browse*, sinon celui du PATH, sinon celui installé dans un dossier `llama...` de vos disques.
+2. Un fichier modèle (`.gguf`) : celui que vous choisissez, sinon un de ceux de `Llama/models` dans votre dossier de données ou du dossier de LM Studio, d’abord un modèle fait pour le code.
 3. Réglez ce que vous voulez : le contexte (`-c`), les slots (`-np`), les couches GPU (`-ngl`), la flash attention, les outils (`--jinja`), la réflexion coupée, et d'autres arguments. La ligne de commande qui sera lancée est affichée sous les réglages.
-4. Appuyez sur *Start*. La sortie du serveur s'affiche dans la fenêtre.
+4. *Start* le démarre tout de suite. La sortie du serveur s'affiche dans la fenêtre.
 
-Le serveur s'arrête quand vous appuyez sur *Stop* ou quand vous quittez Studio. Si vous cochez *Start the server when I ask the assistant a question*, l'assistant le démarre tout seul. Studio ne démarre un serveur que sur cet ordinateur, à l'adresse `http://127.0.0.1:8080` par défaut. Un serveur que vous avez lancé à la main à cette adresse est utilisé, et Studio ne l'arrête jamais. Un contexte de 16384 est un bon début : plus il est grand, plus Studio joint de pages du manuel à chaque question. Avec llama.cpp, rien ne quitte l'ordinateur, et il n'y a pas de recherche web.
+Le serveur s'arrête quand vous appuyez sur *Stop* ou quand vous quittez Studio. Décochez *Start the server when I ask the assistant a question* pour ne le démarrer qu'à la main. Les cartes graphiques interdites dans `%APPDATA%\BSM\gpu.json` sont cachées au serveur. Studio ne démarre un serveur que sur cet ordinateur, à l'adresse `http://127.0.0.1:8080` par défaut. Un serveur que vous avez lancé à la main à cette adresse est utilisé, et Studio ne l'arrête jamais. Un contexte de 16384 est un bon début : plus il est grand, plus Studio joint de pages du manuel à chaque question. Avec llama.cpp, rien ne quitte l'ordinateur, et il n'y a pas de recherche web.
 
 ![La fenêtre du serveur llama.cpp : le programme, le modèle, le contexte, les couches GPU, la commande qui sera lancée et la sortie du serveur](img/10_llama_server.png)
 
@@ -1057,11 +1061,20 @@ Le convertisseur produit, au choix :
 
 Le convertisseur avertit au-delà de 256 tuiles ou de 256 sprites.
 
-Les réglages sont l'ajustement (fit, fill, stretch ou 1:1), le rééchantillonnage, la luminosité, le contraste, la saturation, la palette, le tramage (aucun, Floyd-Steinberg ou Bayer 4×4) et la transparence de l'indice 0. La palette est optimisée pour l'image, ou chargée depuis un `.PAL`, ou éditée à la main : cliquez sur une couleur pour en choisir une parmi les 512 couleurs. Une comparaison original / converti et un zoom montrent le résultat.
+Les réglages sont l'ajustement (fit, fill, stretch ou 1:1), le rééchantillonnage, la luminosité, le contraste, la saturation, la palette, le tramage (aucun, Floyd-Steinberg ou Bayer 4×4) et la transparence de l'indice 0. La palette est optimisée pour l'image, ou chargée depuis un `.PAL`, ou éditée à la main : cliquez sur une couleur pour en choisir une parmi les 512 couleurs. Une comparaison original / converti et un zoom montrent le résultat. La molette de la souris sur l'aperçu zoome autour du pointeur, jusqu'à x48, et un glissé déplace l'image.
 
 Les fichiers sont exportés dans le dossier de votre choix, avec du code Lofi prêt à coller : les appels `import(...)`, les adresses de palette et l'activation des calques.
 
-L'onglet **Asset viewer** ouvre les `.BMP`, `.SPR` et `.TLS` existants avec leur palette, qu'il retrouve automatiquement. Il montre les boîtes de collision en magenta et exporte en PNG. Les formats ont été vérifiés sur les fichiers de la carte SD : le `.BMP` de MOUNTAIN se reconvertit à l'identique, et les sprites aussi.
+L'onglet **Asset browser** liste, à gauche, les fichiers du projet ouvert, ou ceux du programme au premier plan quand il n'y a pas de projet : code, sprites, tuiles et cartes, images, palettes, sons et musique. C'est la liste du panneau **Assets** (§9.9), avec un grand aperçu à côté :
+
+- Un clic montre le fichier : les images avec leur palette, qu'il retrouve automatiquement, et les boîtes de collision des sprites en magenta.
+- Chaque type a son aperçu. Une **carte** est dessinée avec son jeu de tuiles ; si elle n'a pas d'en-tête, **Width** donne sa largeur en tuiles, proposée d'après son contenu. Un **morceau** est dessiné en entier, une piste par ligne (FM1 à FM6, DRM, SYN), et **Play** le fait entendre ; **Play** joue aussi une note d'un instrument `.INS`, ou un fichier `.WAV`. Une **palette** est montrée en grandes cases. Un **texte** se lit, et un autre fichier montre ses premiers octets.
+- Une palette sur laquelle vous cliquez, ou que vous ouvrez avec **Palette...**, reste en place pour les fichiers qui n'en ont pas.
+- Un double clic, ou **Open in editor**, ouvre le fichier dans l'éditeur fait pour lui. La fenêtre de Studio passe devant et le navigateur reste ouvert derrière. Une image que vous y enregistrez est à jour quand vous revenez.
+- **Open asset...** montre un fichier `.BMP`, `.SPR` ou `.TLS` pris ailleurs. Il s'ouvre sur le dossier `DEMOS` de la carte, puis sur le dernier dossier utilisé. Si vous avez ouvert un projet ou choisi une autre racine, il s'ouvre là.
+- **Save as PNG...** écrit l'image telle que vous la voyez.
+
+Les formats ont été vérifiés sur les fichiers de la carte SD : le `.BMP` de MOUNTAIN se reconvertit à l'identique, et les sprites aussi.
 
 Le convertisseur lit et écrit aussi les images d'autres systèmes. Outre PNG, JPG, GIF, TGA, PCX, ICO et WebP, il ouvre les images Amiga IFF (`.iff`), Commodore 64 Koala (`.kla`) et ZX Spectrum (`.scr`). **Export for other systems...** écrit l'image convertie dans l'un de ces formats :
 
@@ -1078,7 +1091,7 @@ Les 3 bits par couleur du Micro-8 sont aussi la profondeur de la Mega Drive, et 
 
 Ces éditeurs sont les équivalents sur PC des outils de la carte SD (SPRITED, MAPED, IMAGED, SOUNDED, SCREENED et le tracker embarqué).
 
-Chaque éditeur s'ouvre dans un onglet, à côté du code. Ouvrez-en un depuis la barre d'outils, depuis Tools ou File > New Asset, par un double-clic sur un fichier de l'arborescence, ou par un glisser-déposer. `Ctrl+S` enregistre, et annuler, rétablir, copier et coller sont dans le menu Edit. Un fichier de la carte SD qu'un éditeur lit puis réécrit est identique à l'original. Les tests le vérifient.
+Chaque éditeur s'ouvre dans un onglet, à côté du code. Ouvrez-en un depuis la barre d'outils, depuis Tools ou File > New Asset, par un double-clic sur un fichier de l'arborescence, ou par un glisser-déposer. `Ctrl+S` enregistre, et annuler, rétablir, copier et coller sont dans le menu Edit. Un fichier de la carte SD qu'un éditeur lit puis réécrit est identique à l'original. Les tests le vérifient. Certains éditeurs écrivent plusieurs fichiers de même nom, comme une image et sa palette. Si l'un d'eux est déjà dans le dossier sans avoir été ouvert dans l'onglet, Studio demande avant de le remplacer, et `No` n'écrit rien.
 
 ### 9.1. Sprite editor
 
@@ -1483,7 +1496,7 @@ Studio lit et écrit les fichiers de la machine dans le format de la machine : u
 | `.LVL`, `.MAP` | la carte : largeur (2 octets, petit boutiste), hauteur (2 octets), puis un octet par cellule, le numéro de tuile. Un fichier sans l'en-tête de 4 octets est lu comme une grille brute (Studio demande sa largeur) |
 | `.LAY` | les calques d'une carte, même en-tête que `.LVL`, puis un octet par cellule, **un bit par calque** (le bit 0 est le calque 0, jusqu'à 8 calques) |
 | `.BMP` | 48000 octets : l'image de 400 x 240, 4 bits par pixel |
-| `.SCR` | 6400 octets : 3200 glyphes puis 3200 couleurs (quartet haut papier, quartet bas encre) de l'écran de texte 80 x 40, éventuellement suivis de 2 octets de somme de contrôle (Fletcher-16) |
+| `.SCR` | 6400 octets : 3200 glyphes puis 3200 couleurs (quartet haut papier, quartet bas encre) de l'écran de texte 80 x 40, suivis de 2 octets de somme de contrôle (Fletcher-16) |
 | `.INS` | 54 octets : un instrument YM2612 |
 | `.SYN` | 16 octets : les registres du synthé numérique (format propre à Studio) |
 | `.M8S` | un projet de tracker : commence par `M8S1`, puis les réglages du morceau, les patterns (pistes en listes d'événements, pistes répétées ou transposées stockées en références) et la banque d'instruments |
@@ -1561,4 +1574,4 @@ Chaque calque a une couleur fixe (jaune, bleu, vert, rouge, violet, turquoise, o
 
 **Où sont les réglages de Studio ?**
 
-Ils sont dans le dossier `data` à côté de `Micro8Studio.exe`. Studio n'écrit rien ailleurs, et le dossier entier se déplace donc tel quel sur un autre PC.
+Dans la version portable, ils sont dans le dossier `data` à côté de `Micro8Studio.exe`, et le dossier entier se déplace tel quel sur un autre PC. Dans la version installée, ils sont dans `%APPDATA%\BSM\Micro8Studio`, et votre carte est dans le dossier Datas (§1).

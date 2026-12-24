@@ -98,19 +98,17 @@ bool saveScreen(text f) {
 	return _fError==0;
 }
 
-// a file without the checksum (6400 bytes, older tools) still loads; a damaged one is refused (after it was shown)
+// a damaged file is refused (after it was shown)
 bool loadScreen(text f) {
 	fOpen(0,f);
 	if(_fError!=0) return false;
-	nat sz=fSize(0);
-	if(sz!=6400&&sz!=6402) {
+	if(fSize(0)!=6402) {
 		fClose(0);
 		return false;
 	}
 	fRead(0,0x1200,0,6400);
-	if(sz==6402) fRead(0,&scrCheck,6400,2);
+	fRead(0,&scrCheck,6400,2);
 	fClose(0);
-	if(sz==6400) return true;
 	int ck=scrFletcher();
 	int want=scrCheck[1];
 	want=want*256+scrCheck[0];

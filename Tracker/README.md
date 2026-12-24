@@ -66,7 +66,7 @@ The tracker's own demo, **SID RUSH**, is in the [`SidRush/`](../SidRush) folder.
   tracker only uses about 2.8 KB of data). This setting stays in EEPROM; `data 0xB000` restores the default split.
 - **Manual limits** (6.4.5), all far from the maximum: symbol table about 3.7 KB of 11, 16 call levels of 64, at most 20 stack
   values per function of 256.
-- Checks on the PC: Micro-8 Studio's analyzer (in the editor, or `python micro8_studio/lofic.py FILE.SRC`) applies the
+- Checks on the PC: Micro-8 Studio's analyzer (in the editor) applies the
   machine's rules and estimates the code size.
 
 ## Files of a project
