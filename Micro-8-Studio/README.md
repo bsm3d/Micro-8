@@ -35,10 +35,10 @@ This repository distributes the **compiled** application.
 
 ## Download
 
-Binaries are distributed as [GitHub Releases](https://github.com/bsm3d/Micro-8/releases/tag/v1.4.0) of this
+Binaries are distributed as [GitHub Releases](https://github.com/bsm3d/Micro-8/releases/tag/v1.4.1) of this
 repository (this folder only holds documentation).
 
-**Micro-8 Studio 1.4.0 targets the Micro-8 console's OS 0.9.** If your console still runs OS 0.8, update it first:
+**Micro-8 Studio 1.4.1 targets the Micro-8 console's OS 0.9.** If your console still runs OS 0.8, update it first:
 the Lofi compiler and emulator follow each OS version's own rules, and a program compiled for one OS version is not
 guaranteed to run on the other's hardware.
 
@@ -47,16 +47,16 @@ generation or newer, AMD Ryzen). On an older processor, Studio opens a window th
 
 | File | Use |
 |---|---|
-| [`Micro8Studio-1.4.0-Setup.exe`](https://github.com/bsm3d/Micro-8/releases/download/v1.4.0/Micro8Studio-1.4.0-Setup.exe) | Windows 64-bit installer (recommended). No admin rights required. |
-| [`Micro8Studio-1.4.0-win64-portable.zip`](https://github.com/bsm3d/Micro-8/releases/download/v1.4.0/Micro8Studio-1.4.0-win64-portable.zip) | Portable version: unzip and run, no installation. |
+| [`Micro8Studio-1.4.1-Setup.exe`](https://github.com/bsm3d/Micro-8/releases/download/v1.4.1/Micro8Studio-1.4.1-Setup.exe) | Windows 64-bit installer (recommended). No admin rights required. |
+| [`Micro8Studio-1.4.1-win64-portable.zip`](https://github.com/bsm3d/Micro-8/releases/download/v1.4.1/Micro8Studio-1.4.1-win64-portable.zip) | Portable version: unzip and run, no installation. |
 
 No other dependency is needed: everything is included.
 
 ### SHA-256 checksums
 
 ```
-074afa05d8812f9dd9e14aa9cecc8ef4ae7afa4b46f095d2bc96145e32828210  Micro8Studio-1.4.0-win64-portable.zip
-963b9988980314fe693f7eb66b7cf359eecf05e6e87e5fc7f83d1b9dcfc89660  Micro8Studio-1.4.0-Setup.exe
+db4ebb1b3d6c40fc514ebfbc2e81e58318c5fb760ff43b6e8585991c1c388990  Micro8Studio-1.4.1-win64-portable.zip
+e9f4fd44bbfd66a40b4eee7bc41f1ac9b14be927ebf0bcacda3dbf759921e02c  Micro8Studio-1.4.1-Setup.exe
 ```
 
 ## Documentation
